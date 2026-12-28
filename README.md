@@ -1,2 +1,2 @@
 # comp2individualproject-bayesianwrapped
-Individual project extension of computational mathematics II 
+This is my individual project extension for Computational Mathematics II.
