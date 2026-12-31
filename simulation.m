@@ -32,6 +32,7 @@ function x = met_has(f, N, x0)
         % Generate proposed state from independent Uniform(0,1)
         z= rand(1,5); %z dummy to make state
         proposed_state = z/sum(z);
+        proposed_state = proposed_state.';
     
         % Calculate acceptance probability
         acceptance_ratio = f(proposed_state) / f(x(2:6,k));
@@ -62,12 +63,13 @@ figure(1)
 ax = gca;
 ax.FontSize = 40;
 hold on
-for i = 1:5
+for i = 2:6
     plot(markov_chain(1,:), markov_chain(i,:), "LineWidth", 1);
     % Calculate cumulative running average of the Markov chain
-    running_average = cumsum(markov_chain(i,:)) ./ (1:length(markov_chain(2:6,:)));
-    plot(running_average, 'Color', "LineWidth",2.5)
+    running_average = cumsum(markov_chain(i,:)) ./ (1:length(markov_chain(i,:)));
+    plot(running_average, "LineWidth",2.5)
     ylabel("Artist" + num2str(i)+ "Value of State", "FontSize",40)
+end
 %xlim([0,700])
 xline(burn_in, "r", "LineWidth",4)
 xlabel("Index of State", "FontSize", 40)
@@ -76,6 +78,7 @@ xlabel("Index of State", "FontSize", 40)
 title("Trace of the First 700 State Values", "FontSize",42)
 hold off
 
+%%
 % Trace with burn-in removed
 %subplot(2, 1, 2)
 
